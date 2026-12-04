@@ -5,7 +5,7 @@ import LegalPage from "@/components/legal/LegalPage";
 import { termsOfServiceMarkdown } from "@/data/legal";
 
 export const metadata = generatePageMetadata({
-  title: "Terms of Service",
+  title: "Terms of Service: Rules for Using FeedSolve",
   description:
     "FeedSolve Terms of Service: the rules for company users, team members and feedback submitters, including subscriptions, billing and acceptable use.",
   path: "/terms/",

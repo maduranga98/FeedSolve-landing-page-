@@ -4,6 +4,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { alternatives, categoryLabels } from "@/data/alternatives";
 import { ArrowRight, ChevronRight, Search } from "lucide-react";
+import FaqList from "@/components/FaqList";
+import { type FAQItem, generateFAQSchema } from "@/lib/seo";
 
 const SITE_URL = "https://feedsolve.com";
 
@@ -28,6 +30,24 @@ const breadcrumbJsonLd = {
   ],
 };
 
+const faqs: FAQItem[] = [
+  {
+    question: "Why would a small business switch from a help desk or survey tool to FeedSolve?",
+    answer:
+      "Help desks are usually priced per agent seat, and survey tools mostly collect responses. FeedSolve is built for complaint resolution: it collects each complaint in one place, assigns an owner and tracks it to resolution. Its plans are flat-priced with no per-agent seats.",
+  },
+  {
+    question: "How much does FeedSolve cost compared with the alternatives?",
+    answer:
+      "FeedSolve costs $19, $49 or $79 per month depending on the plan, with about 20% off annual billing and no per-agent seats. Every plan starts with a free 7-day trial. Check the current price of any tool you compare, as pricing models differ.",
+  },
+  {
+    question: "What should I check before switching complaint tools?",
+    answer:
+      "List how many staff, locations and monthly submissions you handle, then work out the yearly cost of each tool for that volume, including any setup fee. Check that the tool assigns an owner to each complaint and shows whether it was resolved. Our guides cover where each tool still fits.",
+  },
+];
+
 export default function AlternativesHub() {
   const categories = Object.keys(categoryLabels).filter((c) =>
     alternatives.some((a) => a.category === c)
@@ -38,6 +58,10 @@ export default function AlternativesHub() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema(faqs)) }}
       />
       <Navbar variant="blog" />
       <main>
@@ -208,6 +232,14 @@ export default function AlternativesHub() {
                 .
               </p>
             </div>
+          </div>
+        </section>
+        <section style={{ padding: "70px 32px" }}>
+          <div className="container" style={{ maxWidth: 820 }}>
+            <h2 style={{ color: "var(--navy)", fontSize: 22, marginBottom: 18 }}>
+              Questions about switching
+            </h2>
+            <FaqList faqs={faqs} />
           </div>
         </section>
       </main>
