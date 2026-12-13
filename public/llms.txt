@@ -75,6 +75,18 @@
 - [Nigeria - complaint management software](https://feedsolve.com/ng/complaint-management-software/)
 - [EU - GDPR feedback management](https://feedsolve.com/eu/gdpr-feedback-management/)
 
+## Templates
+
+- [Online suggestion box template](https://feedsolve.com/templates/suggestion-box/): A suggestion box template is a ready-made form for collecting ideas from employees or customers.
+- [Customer complaint form template](https://feedsolve.com/templates/customer-complaint-form/): A customer complaint form is a short document or online form that records a customer's problem in a consistent way.
+- [Complaint log and register template](https://feedsolve.com/templates/complaint-log/): A complaint register needs one row per complaint with a reference number, date received, who raised it, the channel, a description, an owner, a status, the action taken and the date resolved.
+- [Anonymous complaint form template](https://feedsolve.com/templates/anonymous-complaint-form/): An anonymous complaint form lets someone report a problem without giving a name, email or staff number.
+- [Supplier complaint form template](https://feedsolve.com/templates/supplier-complaint-form/): A supplier complaint form, also called a vendor complaint form, records a problem with goods or services from a supplier.
+- [Restaurant feedback form template](https://feedsolve.com/templates/restaurant-feedback-form/): A restaurant feedback form should ask what the comment is about, what happened, and optionally the table number and contact details.
+- [Tenant maintenance request form template](https://feedsolve.com/templates/tenant-maintenance-request-form/): A tenant maintenance request form is the record a tenant sends to report a repair.
+- [Delivery feedback form template](https://feedsolve.com/templates/delivery-feedback-form/): A delivery feedback form collects a recipient's report about a late, damaged, incomplete or misdirected order.
+- [Restroom feedback form template](https://feedsolve.com/templates/restroom-feedback-form/): A restroom or washroom feedback form is a very short form, usually opened from a QR poster, for reporting cleanliness, missing supplies or broken fittings.
+
 ## Comparisons and alternatives
 
 - [Compare FeedSolve](https://feedsolve.com/compare/): FeedSolve vs Google Forms, Typeform, Jotform and Zonka

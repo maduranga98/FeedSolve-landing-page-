@@ -234,6 +234,11 @@ export default function RestaurantsQrFeedback() {
         ctaSub="Your first feedback board takes 2 minutes to set up. Free 7-day trial."
         relatedLinks={[
           {
+            href: "/templates/restaurant-feedback-form/",
+            label: "Restaurant feedback form",
+            sub: "Fields and CSV download",
+          },
+          {
             href: "/manufacturing/supplier-feedback/",
             label: "Manufacturing",
             sub: "Supplier quality complaints",

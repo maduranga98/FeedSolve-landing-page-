@@ -295,6 +295,11 @@ export default function DigitalSuggestionBoxSoftware() {
         ctaSub="Create a board, generate a QR code, and start collecting suggestions in minutes. Free 7-day trial."
         relatedLinks={[
           {
+            href: "/templates/suggestion-box/",
+            label: "Suggestion box template",
+            sub: "Fields and CSV download",
+          },
+          {
             href: "/employee-suggestion-box-software/",
             label: "Employee suggestion box",
             sub: "Staff ideas routed to an owner",

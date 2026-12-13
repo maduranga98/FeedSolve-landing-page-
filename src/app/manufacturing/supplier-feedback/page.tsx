@@ -206,6 +206,11 @@ export default function ManufacturingSupplierFeedback() {
         ctaSub="Replace the WhatsApp thread with a structured quality workflow. Free 7-day trial."
         relatedLinks={[
           {
+            href: "/templates/supplier-complaint-form/",
+            label: "Supplier complaint form",
+            sub: "Fields and CSV download",
+          },
+          {
             href: "/restaurants/qr-feedback/",
             label: "Restaurants & F&B",
             sub: "Table-side QR feedback",
