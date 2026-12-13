@@ -154,6 +154,11 @@ export default function QrCodeFeedback() {
         ctaSub="Generate a branded QR code, print it anywhere, and start collecting and resolving feedback in minutes. Free 7-day trial."
         relatedLinks={[
           {
+            href: "/alternatives/uniqode/",
+            label: "Uniqode alternative",
+            sub: "QR feedback with tracking",
+          },
+          {
             href: "/templates/restroom-feedback-form/",
             label: "Restroom feedback form",
             sub: "Fields and CSV download",

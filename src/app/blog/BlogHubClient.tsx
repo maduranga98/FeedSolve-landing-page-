@@ -36,7 +36,7 @@ const excerpts: Record<number, string> = {
  4: "Give guests a QR code to report issues instantly, and resolve them before they become public reviews.",
  5: "Replace the physical suggestion box with a digital version that includes tracking codes and a resolution workflow.",
  6: "Give residents a QR code to submit maintenance requests - and track every issue to resolution.",
- 7: "Requiring registration before submission reduces response rates by 40–70%. Here's what to use instead.",
+ 7: "Requiring registration before submission puts people off. Here's what to use instead.",
  8: "A 5-stage Kanban model that moves complaints from received to resolved with full accountability.",
  9: "One is a survey builder, the other is a feedback resolution platform. See which fits your use case.",
  10: "Close channel blind spots with structured distributor feedback - tracking codes and resolution workflow built in.",

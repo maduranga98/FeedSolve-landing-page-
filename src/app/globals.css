@@ -327,7 +327,7 @@ summary.faq-q:focus-visible { outline: 2px solid var(--teal); outline-offset: 2p
 .faq-item.open .faq-arrow, details.faq-item[open] .faq-arrow { transform: rotate(180deg); background: var(--teal-btn); color: white; }
 .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.38s cubic-bezier(0.4,0,0.2,1); }
 .faq-a-inner { padding-bottom: 20px; font-size: 15px; color: var(--text-mid); line-height: 1.72; }
-.faq-item.open .faq-a { max-height: 160px; }
+.faq-item.open .faq-a { max-height: 640px; }
 /* Native <details> accordion on the homepage: content is only rendered while open. */
 details.faq-item .faq-a { max-height: none; }
 

@@ -1,7 +1,7 @@
 export const termsOfServiceMarkdown = `# Terms of Service
 
 **Effective Date:** January 1, 2025  
-**Last Updated:** January 1, 2025  
+**Last Updated:** December 13, 2026  
 **Company:** Lumora Ventures PVT LTD  
 **Service:** FeedSolve (feedsolve.com)
 
@@ -69,10 +69,10 @@ You are responsible for:
 
 | Tier | Monthly | Annual | Inclusions |
 |---|---|---|---|
-| Free Trial | $0 | N/A | 7-day trial, 1 board, 50 submissions, 1 team member |
-| Starter | $19 | $190 (save 2 mo) | 3 boards, 500/mo submissions, 3 team members |
-| Growth | $49 | $490 (save 2 mo) | 10 boards, 5,000/mo submissions, 10 team members, custom branding, replies |
-| Business | $79 | $758 (save 2 mo) | Unlimited boards, submissions, team members, API, removed badge |
+| Free Trial | $0 | N/A | 7-day trial with full access, 2 boards, 1 team member |
+| Starter | $19 | $182 (save 20%) | 3 boards, 1,500/mo submissions, 3 team members |
+| Growth | $49 | $470 (save 20%) | 10 boards, 5,000/mo submissions, 10 team members, custom branding |
+| Business | $79 | $758 (save 20%) | 20 boards, 15,000/mo submissions, unlimited team members, custom roles, audit logs |
 
 **Pricing subject to change with 30 days' notice to existing customers.**
 

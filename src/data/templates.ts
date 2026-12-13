@@ -16,6 +16,7 @@ export type Template = {
   tips: string[];
   faqs: { q: string; a: string }[];
   product: { href: string; label: string };
+  guide?: { href: string; label: string };
 };
 
 const f = (label: string, hint: string, required = false): TemplateField => ({ label, hint, required });
@@ -115,6 +116,7 @@ export const templates: Template[] = [
       { q: "How do I use this complaint log in Excel or Google Sheets?", a: "Download the CSV and open it in Excel, or import it into Google Sheets. The first row holds the column headings." },
       { q: "How is resolution rate calculated?", a: "Divide resolved complaints by total complaints and multiply by 100. For example, 45 resolved out of 50 is 90%." },
     ],
+    guide: { href: "/blog/complaint-management-software-smb/", label: "Compare complaint software for small businesses" },
     product: { href: "/complaint-management-software/", label: "Complaint management software" },
   },
   {
@@ -179,6 +181,7 @@ export const templates: Template[] = [
       { q: "What is the difference between a supplier complaint form and a log?", a: "The form records one problem in detail. The log lists all problems on one sheet so you can see repeats and open items." },
       { q: "What evidence should you attach?", a: "Photos, the delivery note, the batch number and any inspection results." },
     ],
+    guide: { href: "/blog/supplier-feedback-tool-manufacturers/", label: "Guide: supplier feedback tools for manufacturers" },
     product: { href: "/manufacturing/supplier-feedback/", label: "Supplier feedback for manufacturers" },
   },
   {
