@@ -11,9 +11,9 @@ import { generateSoftwareAppSchema } from "@/lib/seo";
 const URL = "https://feedsolve.com/digital-suggestion-box-software/";
 
 export const metadata = generatePageMetadata({
-  title: "Anonymous Online Suggestion Box Software",
+  title: "Digital & Online Suggestion Box Software",
   description:
-    "Run an anonymous online suggestion box for staff or customers. People submit by QR code or link, no login, and track your reply with a code. 7-day free trial.",
+    "Set up an anonymous digital suggestion box for staff or customers. People submit by QR code or link with no login and follow replies by code. 7-day trial.",
   path: "/digital-suggestion-box-software/",
   alternates: clusterAlternates("suggestionBox", "/digital-suggestion-box-software/"),
 });
@@ -40,8 +40,8 @@ const faqs = [
     a: "Free options exist: a paper box, or a free form such as Google Forms. They collect ideas, but they do not assign owners, track status or reply to the submitter. FeedSolve is a paid product with a free 7-day trial that includes full access, then plans from $19 per month. If you only collect occasional ideas, a free form may be enough. If you want every suggestion acted on and answered, you need a workflow.",
   },
   {
-    q: "Is there a free suggestion box software option?",
-    a: "Yes. FeedSolve offers a free 7-day trial with full access. You can create your first suggestion board, generate a QR code, and start collecting in minutes.",
+    q: "What is suggestion box software?",
+    a: "Suggestion box software collects ideas through a web form, QR code or link, then helps a team assign, track and answer each one. It replaces a paper box or a spreadsheet of form responses with a visible status for every suggestion.",
   },
   {
     q: "How is this different from a Google Form suggestion box?",
@@ -118,7 +118,7 @@ export default function DigitalSuggestionBoxSoftware() {
         badge="Digital Suggestion Box"
         breadcrumbLabel="Digital Suggestion Box Software"
         breadcrumbUrl={URL}
-        h1="Suggestion Box Software That Closes the Loop"
+        h1="Digital Suggestion Box Software That Closes the Loop"
         quickSummary="FeedSolve is a digital suggestion box that lets employees and customers submit suggestions anonymously via QR code or link with no login, then tracks every one to resolution."
         subheading="Replace the dusty box on the wall - and the Google Form that goes nowhere - with an online suggestion box that turns ideas and complaints into resolved actions."
         quickAnswer="FeedSolve is a digital suggestion box for teams and customers. People submit anonymously via a QR code or link - no login, no app, in any language. Each submission gets a unique tracking code, then your team assigns, tracks, and resolves it on a Kanban board with a full audit trail. From an anonymous employee suggestion box on the shop floor to a virtual suggestion box for remote teams, one tool covers it - start with a free 7-day trial."
@@ -202,6 +202,17 @@ export default function DigitalSuggestionBoxSoftware() {
         ]}
         extraSections={
           <>
+          <VerticalProseSection
+            label="Setup"
+            heading="How to set up a digital suggestion box"
+            paragraphs={[
+              <><strong>1. Create a board.</strong> Name it for its audience, such as Staff ideas or Customer suggestions.</>,
+              <><strong>2. Choose categories.</strong> Start with a few, such as safety, process, product, service and workplace. Our <Link href="/templates/suggestion-box/">suggestion box template</Link> lists the fields to ask.</>,
+              <><strong>3. Turn on anonymous submissions</strong> if people may hold back when named.</>,
+              <><strong>4. Share the QR code or link</strong> on notice boards, receipts, your website or team chat.</>,
+              <><strong>5. Set a review day.</strong> Give each new suggestion an owner and reply publicly, including when the answer is no.</>,
+            ]}
+          />
           <section className="mkt-section">
             <div className="container mkt-narrow">
               <h2>FeedSolve vs free suggestion box tools</h2>

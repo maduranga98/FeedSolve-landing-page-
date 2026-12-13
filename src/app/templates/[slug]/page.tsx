@@ -95,6 +95,9 @@ export default async function TemplatePage({ params }: Props) {
             contact details optional. Each submission gets a tracking code and your team works it to resolution.{" "}
             <Link className="tpl-link" href={t.product.href}>{t.product.label}</Link>
           </p>
+          {t.guide && (
+            <p><Link className="tpl-link" href={t.guide.href}>{t.guide.label}</Link></p>
+          )}
           <div className="tpl-actions">
             <Link className="btn-primary teal" href="/pricing/">See plans and free trial</Link>
           </div>

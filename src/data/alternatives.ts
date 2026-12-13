@@ -1485,9 +1485,9 @@ export const alternatives: Alternative[] = [
     name: "Uniqode",
     category: "qr-feedback",
     categoryLabel: "QR feedback tool",
-    metaTitle: "Best Uniqode Alternative for QR Feedback",
+    metaTitle: "Uniqode Alternative: QR Feedback With Tracking",
     metaDescription:
-      "Need a Uniqode (Beaconstac) alternative? FeedSolve keeps no-login QR feedback and adds owners, status and a tracking code for every issue. 7-day free trial.",
+      "Looking for a Uniqode (Beaconstac) alternative? Collect QR feedback with no login, assign each issue and share its status by tracking code. 7-day trial.",
     heroSubtitle:
       "Uniqode (formerly Beaconstac) is the QR specialist: personalized codes, per-location analytics, multi-language forms. But it is still a survey tool - feedback goes in, nothing comes out. FeedSolve matches the QR-first intake and adds the entire resolution layer.",
     quickAnswer: {
