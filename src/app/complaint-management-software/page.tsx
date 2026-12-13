@@ -269,6 +269,11 @@ export default function ComplaintManagementSoftware() {
         ctaSub="Create a complaint board, generate a QR code, and start resolving in minutes. Free 7-day trial."
         relatedLinks={[
           {
+            href: "/templates/complaint-log/",
+            label: "Complaint log template",
+            sub: "Fields and CSV download",
+          },
+          {
             href: "/blog/complaint-management-software-smb/",
             label: "Buyer's guide",
             sub: "What to look for before you buy",

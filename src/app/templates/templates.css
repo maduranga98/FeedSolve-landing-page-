@@ -1,0 +1,24 @@
+.tpl { background: var(--bg); padding: 128px 24px 72px; }
+.tpl-wrap { max-width: 760px; margin: 0 auto; }
+.tpl-crumbs { font-size: 13px; color: var(--slate-text); margin-bottom: 20px; }
+.tpl-crumbs a, .tpl a.tpl-link { color: var(--teal-text); text-decoration: none; }
+.tpl h1 { font-size: clamp(32px, 5vw, 48px); color: var(--navy); margin-bottom: 16px; }
+.tpl h2 { font-size: 26px; color: var(--navy); margin: 48px 0 16px; }
+.tpl p, .tpl li { color: var(--text-mid); line-height: 1.7; }
+.tpl ul.tpl-tips { padding-left: 20px; }
+.tpl-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); }
+.tpl-field { display: grid; gap: 2px; padding: 14px 20px; }
+.tpl-field + .tpl-field { border-top: 1px solid var(--border); }
+.tpl-field strong { color: var(--navy); }
+.tpl-field span { font-size: 14px; color: var(--slate-text); }
+.tpl-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.tpl details { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.tpl summary { cursor: pointer; font-weight: 600; color: var(--navy); }
+.tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin-top: 32px; }
+.tpl-grid a { display: block; padding: 20px; text-decoration: none; color: inherit; transition: border-color var(--t); }
+.tpl-grid a:hover { border-color: var(--teal); }
+.tpl-grid h2 { font-size: 18px; margin: 0 0 6px; }
+.tpl-grid p { font-size: 14px; margin: 0; }
+.tpl p.tpl-date { font-size: 13px; color: var(--slate-text); }
+.tpl dl.tpl-card { margin: 0; }
+.tpl dd { margin: 0; color: var(--text-mid); }

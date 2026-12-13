@@ -226,6 +226,11 @@ export default function RealEstateTenantFeedback() {
         ctaSub="Set up your first tenant feedback portal or HOA complaint form in 2 minutes. Free 7-day trial."
         relatedLinks={[
           {
+            href: "/templates/tenant-maintenance-request-form/",
+            label: "Maintenance request form",
+            sub: "Fields and CSV download",
+          },
+          {
             href: "/real-estate/hoa-complaint-form/",
             label: "HOA Complaint Form",
             sub: "Resident complaints, routed and resolved",

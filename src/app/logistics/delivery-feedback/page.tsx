@@ -180,6 +180,11 @@ export default function LogisticsDeliveryFeedback() {
         ctaSub="Set up your first warehouse feedback, driver feedback app, or 3PL feedback platform board in under 2 minutes. Free 7-day trial."
         relatedLinks={[
           {
+            href: "/templates/delivery-feedback-form/",
+            label: "Delivery feedback form",
+            sub: "Fields and CSV download",
+          },
+          {
             href: "/logistics/3pl-feedback-platform/",
             label: "3PL Feedback Platform",
             sub: "Shipper & consignee complaints",

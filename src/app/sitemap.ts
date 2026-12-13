@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import blogData from "@/data/blog.json";
 import { alternatives } from "@/data/alternatives";
 import { hreflangForPath } from "@/lib/seo/hreflang";
+import { templates, templatePath } from "@/data/templates";
 import { BR_PAGES } from "@/data/brPages";
 import { BR_POSTS, brPostPath } from "@/data/brBlog";
 
@@ -63,6 +64,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/real-estate/hoa-complaint-form", priority: 0.7, frequency: "monthly" as const },
     { path: "/healthcare/patient-complaint-software", priority: 0.7, frequency: "monthly" as const },
     { path: "/restaurants/qr-feedback", priority: 0.7, frequency: "monthly" as const },
+    { path: "/templates", priority: 0.7, frequency: "monthly" as const },
+    ...templates.map((t) => ({ path: templatePath(t.slug), priority: 0.6, frequency: "monthly" as const })),
     { path: "/compare", priority: 0.7, frequency: "monthly" as const },
     { path: "/compare/feedsolve-vs-google-forms", priority: 0.6, frequency: "monthly" as const },
     { path: "/compare/feedsolve-vs-typeform", priority: 0.6, frequency: "monthly" as const },
