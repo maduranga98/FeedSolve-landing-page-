@@ -1,5 +1,4 @@
 :root {
- --font-prose: 'Lora', Georgia, serif;
  --navy: #1E3557;
  --navy-deep: #152843;
  --teal: #3A8FA5;
@@ -25,8 +24,6 @@
  --radius-lg: 20px;
  --shadow: 0 4px 24px rgba(30,53,87,0.08);
  --shadow-lg: 0 16px 56px rgba(30,53,87,0.16);
- --font-display: var(--font-display), 'Bricolage Grotesque', sans-serif;
- --font-body: var(--font-body), 'DM Sans', sans-serif;
  --t: 0.22s cubic-bezier(0.4,0,0.2,1);
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }

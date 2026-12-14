@@ -1,43 +1,49 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, DM_Sans, Lora } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import { OG_IMAGE_HEIGHT, OG_IMAGE_URL, OG_IMAGE_WIDTH } from "@/lib/seo/site";
 import "./globals.css";
 
-// Bricolage Grotesque and DM Sans are variable fonts: omitting `weight` loads a
-// single variable file per style instead of one file per weight. The CSS only
-// uses weights 400-800, inside both fonts' ranges.
-const bricolage = Bricolage_Grotesque({
+// Fonts are self-hosted (latin subset, variable weight) so the build never
+// depends on Google Fonts being reachable or on the URLs it returns.
+const bricolage = localFont({
+ src: "../fonts/bricolage-grotesque-latin-wght-normal.woff2",
  variable: "--font-display",
- subsets: ["latin"],
+ fallback: ["sans-serif"],
+ weight: "200 800",
  display: "swap",
 });
 
-const dmSans = DM_Sans({
+const dmSans = localFont({
+ src: "../fonts/dm-sans-latin-wght-normal.woff2",
  variable: "--font-body",
- subsets: ["latin"],
+ fallback: ["sans-serif"],
+ weight: "100 1000",
  display: "swap",
 });
 
 // The only italic DM Sans on the site is `.punch p` (homepage). Loading it as
 // its own, non-preloaded family keeps it out of the critical path while the
 // real italic still renders.
-const dmSansItalic = DM_Sans({
+const dmSansItalic = localFont({
+ src: "../fonts/dm-sans-latin-wght-italic.woff2",
  variable: "--font-body-italic",
- subsets: ["latin"],
- style: ["italic"],
+ fallback: ["sans-serif"],
+ weight: "100 1000",
+ style: "italic",
  display: "swap",
  preload: false,
 });
 
-// Lora is only used for long-form blog prose, and its italic is never rendered,
-// so: normal style only, and not preloaded on every page.
-const lora = Lora({
+// Lora is only used for long-form blog prose, so it is not preloaded.
+const lora = localFont({
+ src: "../fonts/lora-latin-wght-normal.woff2",
  variable: "--font-prose",
- subsets: ["latin"],
- weight: ["400", "600"],
+ fallback: ["Georgia", "serif"],
+ weight: "400 700",
  display: "swap",
  preload: false,
+ adjustFontFallback: "Times New Roman",
 });
 
 const SITE_URL = "https://feedsolve.com";
