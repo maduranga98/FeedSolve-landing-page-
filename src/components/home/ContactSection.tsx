@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { trackRedditEvent } from "@/lib/redditPixel";
-import { Mail, Phone, MapPin, Globe, Send, CheckCircle } from "lucide-react";
+import { Mail, Phone, MapPin, Globe, Send } from "lucide-react";
 
 export default function ContactSection() {
   const [form, setForm] = useState({ name: "", email: "", company: "", message: "" });
-  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -26,8 +26,9 @@ export default function ContactSection() {
       );
       if (res.ok) {
         trackRedditEvent("Lead", { email: form.email });
-        setStatus("success");
-        setForm({ name: "", email: "", company: "", message: "" });
+        // Full page load (not router.push) so Google Tag Manager records a real page view.
+        // The short delay lets the Reddit pixel request leave before unloading.
+        setTimeout(() => window.location.assign("/thank-you/"), 300);
       } else {
         setStatus("error");
       }
@@ -100,88 +101,77 @@ export default function ContactSection() {
         </div>
 
         <div className="contact-form-wrap">
-          {status === "success" ? (
-            <div className="contact-success">
-              <CheckCircle size={48} />
-              <h3>Message sent!</h3>
-              <p>Thanks for reaching out. We&apos;ll get back to you within one business day.</p>
-              <button className="btn-primary teal" onClick={() => setStatus("idle")}>
-                Send another message
-              </button>
-            </div>
-          ) : (
-            <form className="contact-form" onSubmit={handleSubmit}>
-              <h3 className="contact-form-title">Send us a message</h3>
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <h3 className="contact-form-title">Send us a message</h3>
 
-              <div className="contact-form-row">
-                <div className="contact-field">
-                  <label htmlFor="contact-name">Full Name *</label>
-                  <input
-                    id="contact-name"
-                    name="name"
-                    type="text"
-                    placeholder="Jane Smith"
-                    value={form.name}
-                    onChange={handleChange}
-                    required
-                    disabled={status === "sending"}
-                  />
-                </div>
-                <div className="contact-field">
-                  <label htmlFor="contact-email">Email Address *</label>
-                  <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    placeholder="jane@company.com"
-                    value={form.email}
-                    onChange={handleChange}
-                    required
-                    disabled={status === "sending"}
-                  />
-                </div>
-              </div>
-
+            <div className="contact-form-row">
               <div className="contact-field">
-                <label htmlFor="contact-company">Company</label>
+                <label htmlFor="contact-name">Full Name *</label>
                 <input
-                  id="contact-company"
-                  name="company"
+                  id="contact-name"
+                  name="name"
                   type="text"
-                  placeholder="Your company name"
-                  value={form.company}
-                  onChange={handleChange}
-                  disabled={status === "sending"}
-                />
-              </div>
-
-              <div className="contact-field">
-                <label htmlFor="contact-message">Message *</label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  rows={5}
-                  placeholder="Tell us how we can help..."
-                  value={form.message}
+                  placeholder="Jane Smith"
+                  value={form.name}
                   onChange={handleChange}
                   required
                   disabled={status === "sending"}
                 />
               </div>
+              <div className="contact-field">
+                <label htmlFor="contact-email">Email Address *</label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  placeholder="jane@company.com"
+                  value={form.email}
+                  onChange={handleChange}
+                  required
+                  disabled={status === "sending"}
+                />
+              </div>
+            </div>
 
-              {status === "error" && (
-                <p className="contact-error">Something went wrong. Please try again or email us directly at hello@feedsolve.com.</p>
-              )}
-
-              <button
-                type="submit"
-                className="btn-primary teal contact-submit"
+            <div className="contact-field">
+              <label htmlFor="contact-company">Company</label>
+              <input
+                id="contact-company"
+                name="company"
+                type="text"
+                placeholder="Your company name"
+                value={form.company}
+                onChange={handleChange}
                 disabled={status === "sending"}
-              >
-                {status === "sending" ? "Sending…" : (<>Send Message <Send size={15} /></>)}
-              </button>
-            </form>
-          )}
+              />
+            </div>
+
+            <div className="contact-field">
+              <label htmlFor="contact-message">Message *</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows={5}
+                placeholder="Tell us how we can help..."
+                value={form.message}
+                onChange={handleChange}
+                required
+                disabled={status === "sending"}
+              />
+            </div>
+
+            {status === "error" && (
+              <p className="contact-error">Something went wrong. Please try again or email us directly at hello@feedsolve.com.</p>
+            )}
+
+            <button
+              type="submit"
+              className="btn-primary teal contact-submit"
+              disabled={status === "sending"}
+            >
+              {status === "sending" ? "Sending…" : (<>Send Message <Send size={15} /></>)}
+            </button>
+          </form>
         </div>
       </div>
     </section>
