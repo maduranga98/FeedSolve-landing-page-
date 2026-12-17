@@ -209,6 +209,11 @@ export default function EmployeeSuggestionBoxSoftware() {
         ctaSub="Create a staff board, print the QR code and collect your first ideas this week. Free 7-day trial."
         relatedLinks={[
           {
+            href: "/templates/anonymous-complaint-form/",
+            label: "Anonymous complaint form",
+            sub: "Template with optional name",
+          },
+          {
             href: "/digital-suggestion-box-software/",
             label: "Online suggestion box",
             sub: "Staff and customer boards",

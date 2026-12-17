@@ -18,6 +18,21 @@ const FOOTER_DIRECTORY: { title: string; links: FooterLink[] }[] = [
     ],
   },
   {
+    title: "Templates",
+    links: [
+      { href: "/templates/", label: "All templates" },
+      { href: "/templates/customer-complaint-form/", label: "Customer complaint form" },
+      { href: "/templates/anonymous-complaint-form/", label: "Anonymous complaint form" },
+      { href: "/templates/complaint-log/", label: "Complaint log" },
+      { href: "/templates/suggestion-box/", label: "Suggestion box form" },
+      { href: "/templates/supplier-complaint-form/", label: "Supplier complaint form" },
+      { href: "/templates/restaurant-feedback-form/", label: "Restaurant feedback form" },
+      { href: "/templates/restroom-feedback-form/", label: "Restroom feedback form" },
+      { href: "/templates/delivery-feedback-form/", label: "Delivery feedback form" },
+      { href: "/templates/tenant-maintenance-request-form/", label: "Tenant maintenance request" },
+    ],
+  },
+  {
     title: "Markets",
     links: [
       { href: "/us/complaint-management-software/", label: "US complaint management system" },
