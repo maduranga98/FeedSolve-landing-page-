@@ -6,6 +6,12 @@ on:
   push:
     branches:
       - main
+  # The blog is read from Bunzy at build time, so a new/edited post needs a redeploy:
+  workflow_dispatch: # manual "Run workflow" button
+  repository_dispatch: # POST /repos/<owner>/<repo>/dispatches {"event_type":"bunzy-publish"}
+    types: [bunzy-publish]
+  schedule:
+    - cron: "23 */3 * * *" # safety net: pick up CMS changes every 3 hours
 jobs:
   build_and_deploy:
     runs-on: ubuntu-latest
@@ -23,8 +29,11 @@ jobs:
           NEXT_PUBLIC_REDDIT_CAPI_URL: ${{ secrets.REDDIT_CAPI_URL }}
           BUNZY_BLOG_API_KEY: ${{ secrets.BUNZY_BLOG_API_KEY }}
           BUNZY_BLOG_API_URL: ${{ secrets.BUNZY_BLOG_API_URL }}
+          BUNZY_BLOG_API_KEY: ${{ secrets.BUNZY_BLOG_API_KEY }}
+          BUNZY_BLOG_API_URL: ${{ secrets.BUNZY_BLOG_API_URL }}
 
       - name: Deploy functions
+        if: github.event_name == 'push'
         run: npx firebase-tools deploy --only functions:sendContactEmail,functions:redditConversion --project feedsolve-e9483 --force
         env:
           GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FEEDSOLVE_E9483 }}

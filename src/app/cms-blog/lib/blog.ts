@@ -47,7 +47,7 @@ export type TagCount = { tag: string; count: number };
 
 function config() {
   const key = process.env.BUNZY_BLOG_API_KEY;
-  const base = process.env.BUNZY_BLOG_API_URL ?? "https://app.bunzy.io";
+  const base = process.env.BUNZY_BLOG_API_URL || "https://app.bunzy.io";
   if (!key) throw new Error("BUNZY_BLOG_API_KEY is not set");
   return { key, url: `${base.replace(/\/$/, "")}/api/v1` };
 }
