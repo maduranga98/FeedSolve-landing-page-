@@ -21,6 +21,8 @@ jobs:
         env:
           NEXT_PUBLIC_CONTACT_FUNCTION_URL: ${{ secrets.CONTACT_FUNCTION_URL }}
           NEXT_PUBLIC_REDDIT_CAPI_URL: ${{ secrets.REDDIT_CAPI_URL }}
+          BUNZY_BLOG_API_KEY: ${{ secrets.BUNZY_BLOG_API_KEY }}
+          BUNZY_BLOG_API_URL: ${{ secrets.BUNZY_BLOG_API_URL }}
 
       - name: Deploy functions
         run: npx firebase-tools deploy --only functions:sendContactEmail,functions:redditConversion --project feedsolve-e9483 --force
