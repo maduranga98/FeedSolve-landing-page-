@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import blogData from "@/data/blog.json";
 import BlogPostView from "./BlogPostView";
+import { BunzyArticle, bunzyMetadata } from "@/components/bunzy/BunzyArticle";
+import { getAllPosts, getPost } from "@/lib/bunzy/blog";
 import { JsonLdScript } from "@/components/JsonLd";
 import { authorJsonLd } from "@/lib/blog/authors";
 import { toPublicPost, type BlogFaq } from "@/lib/blog/public";
@@ -16,10 +18,16 @@ const absoluteUrl = (path: string) => `${SITE_URL}${withTrailingSlash(path)}`;
 
 const posts = blogData.map(toPublicPost);
 
-export function generateStaticParams() {
- return posts.map((post) => ({
-  slug: post.meta.slug.replace("/blog/", ""),
- }));
+// Static export: CMS posts are fetched once at build time.
+export const dynamic = "force-static";
+
+const localSlugs = new Set(posts.map((post) => post.meta.slug.replace("/blog/", "")));
+
+// Local posts (blog.json) plus posts published in the Bunzy CMS. The CMS is read
+// at build time; a local slug always wins if the two ever collide.
+export async function generateStaticParams() {
+ const cms = (await getAllPosts()).filter((p) => !localSlugs.has(p.slug));
+ return [...localSlugs, ...cms.map((p) => p.slug)].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -27,9 +35,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
  const post = posts.find((p) => p.meta.slug === `/blog/${slug}`);
 
  if (!post) {
-  return {
-   title: "Post not found",
-  };
+  const cms = localSlugs.has(slug) ? null : await getPost(slug);
+  return cms ? bunzyMetadata(cms) : { title: "Post not found" };
  }
 
  const path = withTrailingSlash(post.meta.slug);
@@ -53,6 +60,8 @@ export default async function BlogSlugPage({ params }: { params: Promise<{ slug:
  const blog = posts.find((p) => p.meta.slug === `/blog/${slug}`);
 
  if (!blog) {
+  const cms = await getPost(slug);
+  if (cms) return <BunzyArticle post={cms} />;
   return (
    <div style={{ maxWidth: 700, margin: "120px auto", textAlign: "center", padding: 40 }}>
     <h1>Post not found</h1>

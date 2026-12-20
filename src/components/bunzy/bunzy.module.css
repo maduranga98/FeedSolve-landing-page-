@@ -21,3 +21,6 @@
 .prose th, .prose td { border: 1px solid #d9e0e8; padding: 8px 12px; text-align: left; }
 .prose details { border-bottom: 1px solid #d9e0e8; padding: 12px 0; }
 .prose summary { cursor: pointer; font-weight: 600; }
+.hubList { max-width: 760px; margin: 0 auto; padding: 24px 24px 64px; }
+.hubList ul { list-style: none; padding: 0; display: grid; gap: 20px; }
+.hubList a { color: var(--teal-text); font-weight: 600; font-size: 1.15rem; }

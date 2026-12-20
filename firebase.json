@@ -142,6 +142,11 @@
     ],
     "redirects": [
       {
+        "source": "/cms-blog{,/**}",
+        "destination": "/blog/",
+        "type": 301
+      },
+      {
         "source": "/blog/blog-post",
         "destination": "/blog/",
         "type": 301

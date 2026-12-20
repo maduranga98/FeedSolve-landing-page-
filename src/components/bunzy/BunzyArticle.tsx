@@ -1,28 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { getAllPosts, getPost, withPlaceholder } from "../lib/blog";
-import { BASE, EmptyState } from "../PostList";
-import s from "../blog.module.css";
 import { JsonLdScript } from "@/components/JsonLd";
 import { breadcrumbJsonLd, SITE_URL } from "@/lib/seo";
-
-// Bunzy emits canonicals under its own base path (/blog/...). Until this route
-// is moved to /blog, canonical must be the URL that actually exists.
-const canonicalFor = (slug: string) => `${SITE_URL}${BASE}/${slug}/`;
-
-// Site is a static export: render once at build time (a live revalidate=0 would make the route dynamic).
-export const dynamic = "force-static";
-
-export const dynamicParams = false;
-
-export async function generateStaticParams() {
-  return withPlaceholder((await getAllPosts()).map((p) => ({ slug: p.slug })), { slug: "_" });
-}
+import type { Post } from "@/lib/bunzy/blog";
+import s from "./bunzy.module.css";
 
 /** Pandoc-style anchors: `## Heading {#slug}` -> <h2 id="slug">Heading</h2>. */
-type MdNode = { type: string; value?: string; depth?: number; children?: MdNode[]; data?: Record<string, unknown> };
+type MdNode = { type: string; value?: string; children?: MdNode[]; data?: Record<string, unknown> };
 const ANCHOR = /\s*\{#([A-Za-z0-9_-]+)\}\s*$/;
 
 function remarkHeadingId() {
@@ -39,19 +26,17 @@ function remarkHeadingId() {
   };
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const post = await getPost((await params).slug);
-  if (!post) return { title: "Post not found", robots: { index: false } };
+export function bunzyMetadata(post: Post): Metadata {
   const { seo } = post;
   return {
     title: seo.metaTitle,
     description: seo.metaDescription,
-    alternates: { canonical: canonicalFor(post.slug) },
+    alternates: { canonical: seo.canonicalUrl },
     openGraph: {
       type: "article",
       title: seo.metaTitle,
       description: seo.metaDescription,
-      url: canonicalFor(post.slug),
+      url: seo.canonicalUrl,
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
       ...(seo.ogImage ? { images: [seo.ogImage] } : {}),
@@ -65,27 +50,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
-  const post = await getPost((await params).slug);
-  if (!post) return <EmptyState />; // placeholder route only (dynamicParams = false blocks real unknown slugs)
-
+export function BunzyArticle({ post }: { post: Post }) {
   return (
     <main className={s.wrap}>
-      <script
-        type="application/ld+json"
-        // Escape "<" so a "</script>" inside CMS text cannot break out of the tag.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(post.seo.jsonLd).replace(/</g, "\\u003c") }}
-      />
+      {/* seo.jsonLd already carries BlogPosting (+ FAQPage when there is a FAQ). */}
+      <JsonLdScript data={post.seo.jsonLd} />
       <JsonLdScript
         data={breadcrumbJsonLd([
           { name: "Home", url: `${SITE_URL}/` },
-          { name: "Blog", url: `${SITE_URL}${BASE}/` },
-          { name: post.title, url: canonicalFor(post.slug) },
+          { name: "Blog", url: `${SITE_URL}/blog/` },
+          { name: post.title, url: post.seo.canonicalUrl },
         ])}
       />
-      <article lang={post.language}>
+      <article lang={post.language} data-cms="bunzy">
         <p>
-          <a href={`${BASE}/`}>← Blog</a>
+          <Link href="/blog/">← Blog</Link>
         </p>
         <h1>{post.title}</h1>
         <p className={s.muted}>
@@ -124,5 +103,22 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         )}
       </article>
     </main>
+  );
+}
+
+/** Posts that appear on the /blog hub (server-rendered links keep them crawlable). */
+export function BunzyHubList({ posts }: { posts: { slug: string; title: string; excerpt: string }[] }) {
+  if (posts.length === 0) return null;
+  return (
+    <section className={s.hubList} aria-label="Latest articles">
+      <ul>
+        {posts.map((p) => (
+          <li key={p.slug}>
+            <Link href={`/blog/${p.slug}/`}>{p.title}</Link>
+            <p className={s.muted}>{p.excerpt}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
