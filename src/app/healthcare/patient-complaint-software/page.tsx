@@ -199,6 +199,11 @@ export default function HealthcarePatientComplaintSoftware() {
         ctaSub="Create a complaint board, generate a QR code and start resolving in minutes. Free 7-day trial."
         relatedLinks={[
           {
+            href: "/templates/anonymous-complaint-form/",
+            label: "Anonymous complaint form",
+            sub: "Template with optional name",
+          },
+          {
             href: "/blog/healthcare-patient-feedback-system/",
             label: "Patient feedback system for clinics",
             sub: "Collect and resolve without the complexity",

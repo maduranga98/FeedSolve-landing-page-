@@ -208,6 +208,16 @@ export default function CustomerComplaintSoftware() {
         ctaSub="Create a complaint board, generate a QR code, and start resolving in minutes. Free 7-day trial."
         relatedLinks={[
           {
+            href: "/blog/bank-branch-feedback-software/",
+            label: "Bank branch feedback",
+            sub: "Complaint tracking for branches",
+          },
+          {
+            href: "/blog/telecom-subscriber-complaint-software/",
+            label: "Telecom subscriber complaints",
+            sub: "Handling high-volume complaints",
+          },
+          {
             href: "/blog/complaint-management-software-smb/",
             label: "Small business comparison",
             sub: "6 complaint tools compared",
