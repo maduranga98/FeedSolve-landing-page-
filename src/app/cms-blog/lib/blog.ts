@@ -105,3 +105,7 @@ export async function getAllPosts(tag?: string): Promise<PostSummary[]> {
 export function withPlaceholder<T>(params: T[], placeholder: T): T[] {
   return params.length > 0 ? params : [placeholder];
 }
+
+/** URL-safe tag slug ("complaint management software" -> "complaint-management-software"). */
+export const slugifyTag = (tag: string) =>
+  tag.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "") || "tag";
