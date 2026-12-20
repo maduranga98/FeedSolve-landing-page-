@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getPosts, getTags } from "./lib/blog";
+import { getPosts, getTags, slugifyTag } from "./lib/blog";
 import { PostList, BASE } from "./PostList";
 import Link from "next/link";
 import s from "./blog.module.css";
@@ -30,7 +30,7 @@ export default async function BlogIndex() {
       {tags.length > 0 && (
         <p className={s.tags}>
           {tags.map((t) => (
-            <Link key={t.tag} href={`${BASE}/tag/${encodeURIComponent(t.tag)}/`}>
+            <Link key={t.tag} href={`${BASE}/tag/${slugifyTag(t.tag)}/`}>
               {t.tag} ({t.count})
             </Link>
           ))}

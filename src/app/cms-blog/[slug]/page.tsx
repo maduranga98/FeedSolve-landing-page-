@@ -5,6 +5,12 @@ import remarkGfm from "remark-gfm";
 import { getAllPosts, getPost, withPlaceholder } from "../lib/blog";
 import { BASE, EmptyState } from "../PostList";
 import s from "../blog.module.css";
+import { JsonLdScript } from "@/components/JsonLd";
+import { breadcrumbJsonLd, SITE_URL } from "@/lib/seo";
+
+// Bunzy emits canonicals under its own base path (/blog/...). Until this route
+// is moved to /blog, canonical must be the URL that actually exists.
+const canonicalFor = (slug: string) => `${SITE_URL}${BASE}/${slug}/`;
 
 // Site is a static export: render once at build time (a live revalidate=0 would make the route dynamic).
 export const dynamic = "force-static";
@@ -40,12 +46,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: seo.metaTitle,
     description: seo.metaDescription,
-    alternates: { canonical: seo.canonicalUrl },
+    alternates: { canonical: canonicalFor(post.slug) },
     openGraph: {
       type: "article",
       title: seo.metaTitle,
       description: seo.metaDescription,
-      url: seo.canonicalUrl,
+      url: canonicalFor(post.slug),
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
       ...(seo.ogImage ? { images: [seo.ogImage] } : {}),
@@ -69,6 +75,13 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         type="application/ld+json"
         // Escape "<" so a "</script>" inside CMS text cannot break out of the tag.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(post.seo.jsonLd).replace(/</g, "\\u003c") }}
+      />
+      <JsonLdScript
+        data={breadcrumbJsonLd([
+          { name: "Home", url: `${SITE_URL}/` },
+          { name: "Blog", url: `${SITE_URL}${BASE}/` },
+          { name: post.title, url: canonicalFor(post.slug) },
+        ])}
       />
       <article lang={post.language}>
         <p>

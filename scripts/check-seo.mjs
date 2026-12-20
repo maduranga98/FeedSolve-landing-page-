@@ -221,7 +221,8 @@ for (const file of htmlFiles(OUT)) {
   const ogImage = content("property", "og:image");
   const ogTitle = content("property", "og:title");
   const twTitle = content("name", "twitter:title");
-  if (ogImage !== OG_IMAGE_URL) errors.push(`${url} og:image is ${ogImage ?? "missing"}, expected ${OG_IMAGE_URL}`);
+  // /cms-blog posts carry their own CMS-provided social image (seo.ogImage).
+  if (ogImage !== OG_IMAGE_URL && !url.startsWith("/cms-blog/")) errors.push(`${url} og:image is ${ogImage ?? "missing"}, expected ${OG_IMAGE_URL}`);
   if (!content("name", "twitter:image")) errors.push(`${url} has no twitter:image`);
   if (!ogTitle) errors.push(`${url} has no og:title`);
   else if (twTitle !== ogTitle) errors.push(`${url} twitter:title (${twTitle ?? "missing"}) does not match og:title`);
