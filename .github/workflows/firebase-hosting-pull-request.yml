@@ -25,6 +25,8 @@ jobs:
           NEXT_PUBLIC_REDDIT_CAPI_URL: ${{ secrets.REDDIT_CAPI_URL }}
           BUNZY_BLOG_API_KEY: ${{ secrets.BUNZY_BLOG_API_KEY }}
           BUNZY_BLOG_API_URL: ${{ secrets.BUNZY_BLOG_API_URL }}
+          BUNZY_BLOG_API_KEY: ${{ secrets.BUNZY_BLOG_API_KEY }}
+          BUNZY_BLOG_API_URL: ${{ secrets.BUNZY_BLOG_API_URL }}
 
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:

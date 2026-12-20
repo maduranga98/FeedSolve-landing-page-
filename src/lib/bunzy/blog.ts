@@ -5,8 +5,6 @@ import "server-only";
  * Because the site is a static export, these calls run at build time.
  */
 
-/** Live-fetch (revalidate 0) is not possible on a static export; routes use dynamic = "force-static" and read the CMS at build time. */
-export const revalidate = 0;
 
 export type Author = { name: string; avatarUrl?: string; link?: string };
 
@@ -47,7 +45,7 @@ export type TagCount = { tag: string; count: number };
 
 function config() {
   const key = process.env.BUNZY_BLOG_API_KEY;
-  const base = process.env.BUNZY_BLOG_API_URL ?? "https://app.bunzy.io";
+  const base = process.env.BUNZY_BLOG_API_URL || "https://app.bunzy.io";
   if (!key) throw new Error("BUNZY_BLOG_API_KEY is not set");
   return { key, url: `${base.replace(/\/$/, "")}/api/v1` };
 }
@@ -98,14 +96,4 @@ export async function getAllPosts(tag?: string): Promise<PostSummary[]> {
   }
 }
 
-/**
- * `output: "export"` rejects an empty generateStaticParams(), which is what an
- * empty CMS produces. Fall back to one placeholder param; its page 404s.
- */
-export function withPlaceholder<T>(params: T[], placeholder: T): T[] {
-  return params.length > 0 ? params : [placeholder];
-}
 
-/** URL-safe tag slug ("complaint management software" -> "complaint-management-software"). */
-export const slugifyTag = (tag: string) =>
-  tag.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "") || "tag";

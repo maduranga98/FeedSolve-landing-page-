@@ -5,6 +5,7 @@ import { hreflangForPath } from "@/lib/seo/hreflang";
 import { templates, templatePath } from "@/data/templates";
 import { BR_PAGES } from "@/data/brPages";
 import { BR_POSTS, brPostPath } from "@/data/brBlog";
+import { getAllPosts } from "@/lib/bunzy/blog";
 
 export const dynamic = "force-static";
 
@@ -22,7 +23,14 @@ const languageAlternates = (path: string) => {
   return languages ? { alternates: { languages } } : {};
 };
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const cmsPosts = (await getAllPosts()).map((p) => ({
+    url: absoluteUrl(`/blog/${p.slug}`),
+    lastModified: new Date(p.updatedAt),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
   const blogPosts = blogData.map((blog) => ({
     url: absoluteUrl(blog.meta.slug),
     lastModified: new Date(blog.meta.date_modified),
@@ -95,6 +103,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...languageAlternates(page.path),
     })),
     ...blogPosts,
+    ...cmsPosts.filter((c) => !blogData.some((b) => absoluteUrl(b.meta.slug) === c.url)),
     ...BR_POSTS.map((post) => ({
       url: absoluteUrl(brPostPath(post)),
       lastModified: new Date(post.dateModified),

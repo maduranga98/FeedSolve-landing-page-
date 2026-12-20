@@ -3,6 +3,8 @@ import { JsonLdScript } from "@/components/JsonLd";
 import { breadcrumbJsonLd, SITE_URL } from "@/lib/seo";
 import { generatePageMetadata } from "@/lib/seo/metadata";
 import BlogHubClient from "./BlogHubClient";
+import { BunzyHubList } from "@/components/bunzy/BunzyArticle";
+import { getAllPosts } from "@/lib/bunzy/blog";
 
 export const metadata = generatePageMetadata({
  title: "Blog — Insights on Feedback & Operations",
@@ -11,7 +13,12 @@ export const metadata = generatePageMetadata({
  path: "/blog/",
 });
 
-export default function BlogPage() {
+export const dynamic = "force-static";
+
+export default async function BlogPage() {
+ // Posts published in the Bunzy CMS (read at build time).
+ const cmsPosts = await getAllPosts();
+
  // Only what the listing needs - the full posts (and their editorial notes)
  // stay on the server.
  const blogs = blogData.map((blog) => ({
@@ -31,6 +38,7 @@ export default function BlogPage() {
     ])}
    />
    <BlogHubClient blogs={blogs} />
+   <BunzyHubList posts={cmsPosts} />
   </>
  );
 }
