@@ -18,6 +18,11 @@ export type HubPost = {
  slug: string;
  description: string;
  datePublished: string;
+ /** Optional overrides, set for posts that come from the Bunzy CMS. */
+ cat?: string;
+ tagLabel?: string;
+ author?: string;
+ readTime?: string;
 };
 
 const categories = [
@@ -426,26 +431,36 @@ const formatDate = (iso: string) =>
 function buildPosts(blogs: HubPost[]) {
  return blogs.map((blog) => {
   const v = postVisuals[blog.id] ?? defaultVisual;
+  const author = blog.author ?? v.author;
   return {
-   cat: v.cat,
+   cat: blog.cat ?? v.cat,
    imgBg: v.imgBg,
    img: v.img,
-   tagLabel: v.tagLabel,
+   tagLabel: blog.tagLabel ?? v.tagLabel,
    tagStyle: v.tagStyle,
    avatarBg: v.avatarBg,
-   avatarInitials: v.avatarInitials,
+   avatarInitials: author.charAt(0).toUpperCase() || v.avatarInitials,
    title: blog.title,
    excerpt: excerpts[blog.id] ?? blog.description,
-   author: v.author,
+   author,
    date: formatDate(blog.datePublished),
-   readTime: v.readTime,
+   readTime: blog.readTime ?? v.readTime,
    href: `${blog.slug}/`,
   };
  });
 }
 
-export default function BlogHubClient({ blogs, initialPage = 1 }: { blogs: HubPost[]; initialPage?: number }) {
- const posts = useMemo(() => buildPosts(blogs), [blogs]);
+export default function BlogHubClient({
+ blogs,
+ cmsPosts = [],
+ initialPage = 1,
+}: {
+ blogs: HubPost[];
+ /** Newest-first posts from the Bunzy CMS; shown ahead of the local posts. */
+ cmsPosts?: HubPost[];
+ initialPage?: number;
+}) {
+ const posts = useMemo(() => buildPosts([...cmsPosts, ...blogs]), [cmsPosts, blogs]);
  const [activeCat, setActiveCat] = useState("all");
  const [searchQuery, setSearchQuery] = useState("");
  const [currentPage, setCurrentPage] = useState(initialPage);

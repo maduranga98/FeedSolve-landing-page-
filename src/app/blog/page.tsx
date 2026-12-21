@@ -3,8 +3,8 @@ import { JsonLdScript } from "@/components/JsonLd";
 import { breadcrumbJsonLd, SITE_URL } from "@/lib/seo";
 import { generatePageMetadata } from "@/lib/seo/metadata";
 import BlogHubClient from "./BlogHubClient";
-import { BunzyHubList } from "@/components/bunzy/BunzyArticle";
 import { getAllPosts } from "@/lib/bunzy/blog";
+import { toHubPost } from "@/lib/bunzy/hub";
 
 export const metadata = generatePageMetadata({
  title: "Blog — Insights on Feedback & Operations",
@@ -16,8 +16,11 @@ export const metadata = generatePageMetadata({
 export const dynamic = "force-static";
 
 export default async function BlogPage() {
- // Posts published in the Bunzy CMS (read at build time).
- const cmsPosts = await getAllPosts();
+ // Posts published in the Bunzy CMS (read at build time). A local slug wins on collision.
+ const localSlugs = new Set(blogData.map((b) => b.meta.slug));
+ const cmsPosts = (await getAllPosts())
+  .filter((p) => !localSlugs.has(`/blog/${p.slug}`))
+  .map(toHubPost);
 
  // Only what the listing needs - the full posts (and their editorial notes)
  // stay on the server.
@@ -37,8 +40,7 @@ export default async function BlogPage() {
      { name: "Blog", url: `${SITE_URL}/blog/` },
     ])}
    />
-   <BlogHubClient blogs={blogs} />
-   <BunzyHubList posts={cmsPosts} />
+   <BlogHubClient blogs={blogs} cmsPosts={cmsPosts} />
   </>
  );
 }
