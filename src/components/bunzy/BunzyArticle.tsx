@@ -5,6 +5,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { JsonLdScript } from "@/components/JsonLd";
 import { breadcrumbJsonLd, SITE_URL } from "@/lib/seo";
+import { OG_IMAGE_URL } from "@/lib/seo/site";
 import type { Post } from "@/lib/bunzy/blog";
 import s from "./bunzy.module.css";
 
@@ -28,6 +29,8 @@ function remarkHeadingId() {
 
 export function bunzyMetadata(post: Post): Metadata {
   const { seo } = post;
+  // Every page needs a social image (scripts/check-seo.mjs fails the build without one).
+  const image = seo.ogImage || post.thumbnailUrl || OG_IMAGE_URL;
   return {
     title: seo.metaTitle,
     description: seo.metaDescription,
@@ -39,13 +42,13 @@ export function bunzyMetadata(post: Post): Metadata {
       url: seo.canonicalUrl,
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt,
-      ...(seo.ogImage ? { images: [seo.ogImage] } : {}),
+      images: [image],
     },
     twitter: {
-      card: seo.ogImage ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title: seo.metaTitle,
       description: seo.metaDescription,
-      ...(seo.ogImage ? { images: [seo.ogImage] } : {}),
+      images: [image],
     },
   };
 }
