@@ -9,6 +9,9 @@ import { POSTS_PER_PAGE } from "../../constants";
 import { getAllPosts } from "@/lib/bunzy/blog";
 import { toHubPost } from "@/lib/bunzy/hub";
 
+// Static export: CMS posts are fetched once at build time.
+export const dynamic = "force-static";
+
 // CMS posts (Bunzy, read at build time) join the local posts in the grid.
 async function loadCmsPosts() {
  const localSlugs = new Set(blogData.map((b) => b.meta.slug));
