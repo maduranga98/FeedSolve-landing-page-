@@ -31,7 +31,7 @@ function tokens(post: PostLike): Set<string> {
 }
 
 /** The `count` posts sharing the most keyword tokens with `post` (ties broken by id distance). */
-export function getRelatedPosts<T extends PostLike>(post: T, all: T[], count = 3): T[] {
+export function getRelatedPosts<T extends PostLike>(post: PostLike, all: T[], count = 3): T[] {
   const own = tokens(post);
   return all
     .filter((p) => p.id !== post.id)
