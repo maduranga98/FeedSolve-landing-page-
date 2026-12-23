@@ -59,7 +59,7 @@ export function TocList({ items }: { items: { id: string; label: string }[] }) {
   <>
    {items.map(({ id, label }, i) => (
     <a key={id} href={`#${id}`} className={`toc-item${active === id ? " active" : ""}`}>
-     <span className="toc-num">0{i + 1}</span>
+     <span className="toc-num">{String(i + 1).padStart(2, "0")}</span>
      <span className="toc-text">{label}</span>
     </a>
    ))}
