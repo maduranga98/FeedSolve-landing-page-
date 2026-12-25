@@ -174,9 +174,11 @@ for (const file of pages) {
   const desc = decode(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "");
   if (!title) errors.push(`${url} has no <title>`);
   if (!desc) errors.push(`${url} has no meta description`);
-  if (title.length > TITLE_ERROR) errors.push(`${url} title is ${title.length} chars (max ${TITLE_ERROR})`);
+  // CMS copy is edited in Bunzy: an over-long one must not block every deploy.
+  const tooLong = html.includes('data-cms="bunzy"') ? warnings : errors;
+  if (title.length > TITLE_ERROR) tooLong.push(`${url} title is ${title.length} chars (max ${TITLE_ERROR})`);
   else if (title.length > TITLE_WARN) warnings.push(`${url} title is ${title.length} chars (target ${TITLE_WARN})`);
-  if (desc.length > DESC_ERROR) errors.push(`${url} description is ${desc.length} chars (max ${DESC_ERROR})`);
+  if (desc.length > DESC_ERROR) tooLong.push(`${url} description is ${desc.length} chars (max ${DESC_ERROR})`);
   else if (desc.length > DESC_WARN) warnings.push(`${url} description is ${desc.length} chars (target ${DESC_WARN})`);
   else if (desc && desc.length < 110) warnings.push(`${url} description is only ${desc.length} chars`);
 }
